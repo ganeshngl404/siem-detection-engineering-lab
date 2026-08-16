@@ -29,6 +29,9 @@ Hiring managers want to see more than tools. This repo shows that I can:
 | `tools/detection_validator.py` | Lightweight YAML validation script |
 | `reports/detection-engineering-report.md` | Final portfolio report |
 | `playbooks/alert-triage-runbook.md` | SOC triage workflow |
+| `docs/project-status.md` | Honest status, scope, and limitations |
+| `docs/interview-walkthrough.md` | Interview-ready project explanation |
+| `ROADMAP.md` | Real improvement plan |
 
 ## Run Validation
 
@@ -39,4 +42,8 @@ python tools/detection_validator.py detections/detection-catalog.yml
 ## Skills Highlighted
 
 `Detection engineering` · `SIEM` · `SOC triage` · `False-positive tuning` · `YAML` · `Python`
+
+## Authenticity Note
+
+This is a lab-grade detection engineering portfolio, not a production-certified detection pack. It is written to show reasoning quality, triage structure, and safe public documentation.
 
