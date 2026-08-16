@@ -1,0 +1,54 @@
+detections:
+  - id: DET-001
+    name: Brute Force Login Spike
+    severity: medium
+    data_source: authentication
+    logic: Count failed logins by source/user in a short time window.
+    threshold: ">= 8 failures in 10 minutes"
+    triage:
+      - Validate whether activity is expected admin testing.
+      - Check if a successful login follows the failures.
+      - Review source reputation and geolocation.
+    tuning:
+      - Suppress known vulnerability scanners.
+      - Exclude approved password testing windows.
+
+  - id: DET-002
+    name: Suspicious Web Path Probe
+    severity: medium
+    data_source: apache_access
+    logic: Detect requests for common sensitive paths such as .env, phpmyadmin, backups, and admin panels.
+    threshold: ">= 3 sensitive paths from one source in 5 minutes"
+    triage:
+      - Review response codes and requested paths.
+      - Confirm if any sensitive path returned HTTP 200.
+      - Correlate with WAF and firewall data.
+    tuning:
+      - Exclude approved vulnerability scanners.
+
+  - id: DET-003
+    name: PowerShell Download Cradle
+    severity: high
+    data_source: windows_event_logs
+    logic: Detect PowerShell commands containing download or remote execution patterns.
+    threshold: "Any matching suspicious command"
+    triage:
+      - Review parent process and user context.
+      - Check endpoint network connections.
+      - Isolate host if payload execution is confirmed.
+    tuning:
+      - Allow approved software deployment scripts by hash or signer.
+
+  - id: DET-004
+    name: New Local Admin Created
+    severity: high
+    data_source: windows_security
+    logic: Detect user added to local Administrators group.
+    threshold: "Any new admin membership event"
+    triage:
+      - Validate change ticket or admin request.
+      - Review account creator and target machine.
+      - Check for nearby failed logins or remote access.
+    tuning:
+      - Suppress approved imaging or onboarding systems.
+
